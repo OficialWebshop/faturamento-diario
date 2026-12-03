@@ -49,7 +49,7 @@
     return brDateToIso(text);
   }
 
-  /** Official daily GMV targets (BRL) for November 2026. */
+  /** Official daily GMV targets (BRL) for November and December 2026. */
   const DAILY_TARGETS_SCHEDULE = Object.freeze([
     { data: '01/11/2026', dia: 'Domingo', meta: 82613 },
     { data: '02/11/2026', dia: 'Segunda-feira', meta: 124624 },
@@ -80,7 +80,38 @@
     { data: '27/11/2026', dia: 'Sexta-feira', meta: 717684 },
     { data: '28/11/2026', dia: 'Sábado', meta: 329960 },
     { data: '29/11/2026', dia: 'Domingo', meta: 262751 },
-    { data: '30/11/2026', dia: 'Segunda-feira', meta: 247775 }
+    { data: '30/11/2026', dia: 'Segunda-feira', meta: 247775 },
+    { data: '01/12/2026', dia: 'Terça-feira', meta: 246717 },
+    { data: '02/12/2026', dia: 'Quarta-feira', meta: 236363 },
+    { data: '03/12/2026', dia: 'Quinta-feira', meta: 235446 },
+    { data: '04/12/2026', dia: 'Sexta-feira', meta: 199176 },
+    { data: '05/12/2026', dia: 'Sábado', meta: 93824 },
+    { data: '06/12/2026', dia: 'Domingo', meta: 97127 },
+    { data: '07/12/2026', dia: 'Segunda-feira', meta: 220630 },
+    { data: '08/12/2026', dia: 'Terça-feira', meta: 246717 },
+    { data: '09/12/2026', dia: 'Quarta-feira', meta: 236363 },
+    { data: '10/12/2026', dia: 'Quinta-feira', meta: 235446 },
+    { data: '11/12/2026', dia: 'Sexta-feira', meta: 199176 },
+    { data: '12/12/2026', dia: 'Sábado', meta: 281474 },
+    { data: '13/12/2026', dia: 'Domingo', meta: 97127 },
+    { data: '14/12/2026', dia: 'Segunda-feira', meta: 187724 },
+    { data: '15/12/2026', dia: 'Terça-feira', meta: 210323 },
+    { data: '16/12/2026', dia: 'Quarta-feira', meta: 201909 },
+    { data: '17/12/2026', dia: 'Quinta-feira', meta: 172579 },
+    { data: '18/12/2026', dia: 'Sexta-feira', meta: 169201 },
+    { data: '19/12/2026', dia: 'Sábado', meta: 46912 },
+    { data: '20/12/2026', dia: 'Domingo', meta: 48564 },
+    { data: '21/12/2026', dia: 'Segunda-feira', meta: 93862 },
+    { data: '22/12/2026', dia: 'Terça-feira', meta: 105161 },
+    { data: '23/12/2026', dia: 'Quarta-feira', meta: 100954 },
+    { data: '24/12/2026', dia: 'Quinta-feira', meta: 34516 },
+    { data: '25/12/2026', dia: 'Sexta-feira', meta: 59949 },
+    { data: '26/12/2026', dia: 'Sábado', meta: 37530 },
+    { data: '27/12/2026', dia: 'Domingo', meta: 38851 },
+    { data: '28/12/2026', dia: 'Segunda-feira', meta: 72770 },
+    { data: '29/12/2026', dia: 'Terça-feira', meta: 81294 },
+    { data: '30/12/2026', dia: 'Quarta-feira', meta: 77800 },
+    { data: '31/12/2026', dia: 'Quinta-feira', meta: 34516 }
   ].map(entry => Object.freeze({ ...entry, isoDate: brDateToIso(entry.data) })));
 
   const TARGETS_BY_ISO = new Map(DAILY_TARGETS_SCHEDULE.map(entry => [entry.isoDate, entry]));

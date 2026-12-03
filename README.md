@@ -41,7 +41,7 @@ Em caso de falha nas consultas à API Tiny (`pedidos.pesquisa.php` ou `pedido.ob
 
 ## Meta diária
 
-As metas diárias de GMV da operação para novembro de 2026 (`01/11/2026` a `30/11/2026`) ficam centralizadas em [`site/dist/daily-targets.js`](site/dist/daily-targets.js).
+As metas diárias de GMV da operação para novembro e dezembro de 2026 (`01/11/2026` a `31/12/2026`) ficam centralizadas em [`site/dist/daily-targets.js`](site/dist/daily-targets.js).
 
 - A resolução da data usa sempre o fuso horário `America/Sao_Paulo`.
 - O backend (`server.js`) expõe o campo `target` nos payloads de `/api/data` e `/api/update-data` com base em `dataDate`.
