@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -8,7 +9,9 @@
   <link rel="icon" type="image/png" href="assets/Monograma OF cinza e laranja.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="logos.css" />
   <link rel="stylesheet" href="upgrade.css" />
@@ -22,76 +25,236 @@
   <link rel="stylesheet" href="business-gradient.css" />
   <link rel="stylesheet" href="dashboard-layout.css" />
 </head>
+
 <body>
   <div class="noise"></div>
   <main class="shell">
     <header class="topbar">
       <div class="brand">
-        <img src="assets/remada-black.png" alt="Logo Remada Black" />
-        <div><span class="eyebrow">PAINEL OPERACIONAL • AO VIVO</span><h1>BLACK FRIDAY <em>OFICIAL 2026</em></h1><p>HORA A HORA</p></div>
+        <img src="assets/oficial-logo.png" alt="Oficial Webshop" />
+        <div>
+          <h1>PAINEL OPERACIONAL • AO VIVO <em>OFICIAL 2026</em></h1>
+          <p>HORA A HORA</p>
+        </div>
       </div>
       <div class="official-mark"><span>POWERED BY</span><img src="assets/oficial-logo.png" alt="Oficial Webshop"></div>
       <div class="actions">
-        <label class="date-filter"><small>DATA DO PAINEL</small><input id="dashboardDate" type="date" value="2026-11-11"></label>
-        <label id="uploadBaseBtn" class="upload" title="Importar CSV"><input id="fileInput" type="file" accept=".csv,text/csv"/><span>↑</span> Importar base</label>
-        <button id="goalRevealBtn" type="button" class="goal-reveal-btn" disabled hidden title="Trava os valores a partir de R$ 700 mil hoje (27/11) até clicar para liberar"><span id="goalRevealIcon" class="goal-reveal-icon">🔒</span><span id="goalRevealLabel">Aguardando R$ 700 mil</span></button>
-        <div class="refresh-control"><div class="refresh-buttons"><button id="refreshBtn"><span class="refresh-icon">↻</span> Atualizar dados</button><button id="cancelRefreshBtn" type="button" class="cancel-refresh-btn" title="Cancelar eventos de atualização em andamento e forçar nova atualização">✕ Cancelar e atualizar</button></div><div id="refreshProgress" class="refresh-progress" hidden><progress id="refreshProgressBar" max="100" value="0" aria-label="Progresso da atualização"></progress><small id="refreshProgressLabel" role="status" aria-live="polite"></small></div></div>
-        <div class="status" id="updateStatus"><i></i><div><small id="statusLabel">ÚLTIMA ATUALIZAÇÃO</small><strong id="lastUpdate">—</strong></div></div>
+        <label class="date-filter"><small>DATA DO PAINEL</small><input id="dashboardDate" type="date"
+            value="2026-11-11"></label>
+        <label id="uploadBaseBtn" class="upload" title="Importar CSV"><input id="fileInput" type="file"
+            accept=".csv,text/csv" /><span>↑</span> Importar base</label>
+        <button id="goalRevealBtn" type="button" class="goal-reveal-btn" disabled hidden
+          title="Trava os valores a partir de R$ 700 mil hoje (27/11) até clicar para liberar"><span id="goalRevealIcon"
+            class="goal-reveal-icon">🔒</span><span id="goalRevealLabel">Aguardando R$ 700 mil</span></button>
+        <div class="refresh-control">
+          <div class="refresh-buttons"><button id="refreshBtn"><span class="refresh-icon">↻</span> Atualizar
+              dados</button><button id="cancelRefreshBtn" type="button" class="cancel-refresh-btn"
+              title="Cancelar eventos de atualização em andamento e forçar nova atualização">✕ Cancelar e
+              atualizar</button></div>
+          <div id="refreshProgress" class="refresh-progress" hidden><progress id="refreshProgressBar" max="100"
+              value="0" aria-label="Progresso da atualização"></progress><small id="refreshProgressLabel" role="status"
+              aria-live="polite"></small></div>
+        </div>
+        <div class="status" id="updateStatus"><i></i>
+          <div><small id="statusLabel">ÚLTIMA ATUALIZAÇÃO</small><strong id="lastUpdate">—</strong></div>
+        </div>
       </div>
     </header>
 
-    <nav class="view-tabs" aria-label="Navegação do relatório"><button class="view-tab active" data-view="dashboardView" data-report="executive">PAINEL OPERACIONAL</button><button class="view-tab" data-view="dashboardView" data-report="financial">PAINEL FINANCEIRO</button><button class="view-tab" data-view="analyticsView">TABELA ANALÍTICA</button></nav>
+    <nav class="view-tabs" aria-label="Navegação do relatório"><button class="view-tab active" data-view="dashboardView"
+        data-report="executive">PAINEL OPERACIONAL</button><button class="view-tab" data-view="dashboardView"
+        data-report="financial">PAINEL FINANCEIRO</button><button class="view-tab" data-view="analyticsView">TABELA
+        ANALÍTICA</button></nav>
 
-<section class="scope-carousel" aria-label="Visão por operação"><div><small>VISÃO EM EXIBIÇÃO</small><strong id="scopeTitle">CONSOLIDADO</strong></div><div class="scope-buttons"><button class="scope-button active" data-scope="Consolidado" aria-pressed="true">Consolidado</button><button class="scope-button" data-scope="Oficial" aria-pressed="false">Oficial</button><button class="scope-button" data-scope="Full" aria-pressed="false">Full</button><button class="scope-button" data-scope="Prioriza" aria-pressed="false">Prioriza</button></div></section>
+    <section class="scope-carousel" aria-label="Visão por operação">
+      <div><small>VISÃO EM EXIBIÇÃO</small><strong id="scopeTitle">CONSOLIDADO</strong></div>
+      <div class="scope-buttons"><button class="scope-button active" data-scope="Consolidado"
+          aria-pressed="true">Consolidado</button><button class="scope-button" data-scope="Oficial"
+          aria-pressed="false">Oficial</button><button class="scope-button" data-scope="Full"
+          aria-pressed="false">Full</button><button class="scope-button" data-scope="Prioriza"
+          aria-pressed="false">Prioriza</button></div>
+    </section>
     <div id="dashboardView" class="report-view active" data-mobile-panel="summary">
-    <nav class="mobile-panels" aria-label="Seção do painel"><button data-panel="summary" aria-pressed="true">Resumo</button><button data-panel="ranking" aria-pressed="false">Ranking</button><button data-panel="hourly" aria-pressed="false">Ritmo de vendas</button></nav>
-    <section class="hero-grid">
-      <article class="metric featured"><div class="metric-top"><span>GMV TOTAL</span><b>ACUMULADO</b></div><strong id="totalGMV">R$ 0</strong><div class="delta" id="totalDelta">Aguardando comparação com dia anterior</div><div class="financial-difference" id="financialDifference"></div><div class="spark" id="sparkline"></div></article>
-      <article class="metric"><div class="metric-top"><span>GMV ÚLTIMA HORA</span><b id="currentHour">—</b></div><strong id="hourGMV">R$ 0</strong><div class="delta" id="hourDelta">Hora em andamento</div><div class="progress"><i id="hourProgress"></i></div></article>
-      <article class="metric"><div class="metric-top"><span>CANAL LÍDER</span><b>#1</b></div><div class="leader"><div id="leaderIcon" class="channel-icon lg">?</div><div><strong id="leaderName">—</strong><small id="leaderShare">0% do GMV</small></div></div><div class="progress"><i id="leaderProgress"></i></div></article>
-      <article class="metric target"><div class="metric-top"><span>ATINGIMENTO DA META</span><b id="targetLabel">R$ 0</b></div><strong id="targetValue">0%</strong><div class="target-bar"><i id="targetProgress"></i></div><small id="targetGap">Meta diária automática</small></article>
-    </section>
+      <nav class="mobile-panels" aria-label="Seção do painel"><button data-panel="summary"
+          aria-pressed="true">Resumo</button><button data-panel="ranking" aria-pressed="false">Ranking</button><button
+          data-panel="hourly" aria-pressed="false">Ritmo de vendas</button></nav>
+      <section class="hero-grid">
+        <article class="metric featured">
+          <div class="metric-top"><span>GMV TOTAL</span><b>ACUMULADO</b></div><strong id="totalGMV">R$ 0</strong>
+          <div class="delta" id="totalDelta">Aguardando comparação com dia anterior</div>
+          <div class="financial-difference" id="financialDifference"></div>
+          <div class="spark" id="sparkline"></div>
+        </article>
+        <article class="metric">
+          <div class="metric-top"><span>GMV ÚLTIMA HORA</span><b id="currentHour">—</b></div><strong id="hourGMV">R$
+            0</strong>
+          <div class="delta" id="hourDelta">Hora em andamento</div>
+          <div class="progress"><i id="hourProgress"></i></div>
+        </article>
+        <article class="metric">
+          <div class="metric-top"><span>CANAL LÍDER</span><b>#1</b></div>
+          <div class="leader">
+            <div id="leaderIcon" class="channel-icon lg">?</div>
+            <div><strong id="leaderName">—</strong><small id="leaderShare">0% do GMV</small></div>
+          </div>
+          <div class="progress"><i id="leaderProgress"></i></div>
+        </article>
+        <article class="metric target">
+          <div class="metric-top"><span>ATINGIMENTO DA META</span><b id="targetLabel">R$ 0</b></div><strong
+            id="targetValue">0%</strong>
+          <div class="target-bar"><i id="targetProgress"></i></div><small id="targetGap">Meta diária automática</small>
+        </article>
+      </section>
 
-    <section class="monitor-grid executive-kpis" aria-label="Indicadores operacionais">
-      <article class="monitor-card kpi-cluster"><div class="monitor-icon">▣</div><div class="cluster-main"><small>FLUXO DE PEDIDOS</small><strong id="ordersKpi">0</strong><span>Pedidos confirmados no dia</span></div><div class="cluster-side"><small>ÚLTIMA HORA</small><b id="hourOrdersKpi">0</b><span>pedidos</span></div></article>
-      <article class="monitor-card kpi-cluster"><div class="monitor-icon">R$</div><div class="cluster-main"><small>EFICIÊNCIA COMERCIAL</small><strong id="ticketKpi">R$ 0</strong><span>Ticket médio consolidado</span></div><div class="cluster-side"><small>CANAIS ATIVOS</small><b id="activeKpi">0</b><span id="activeLabel">com venda</span></div></article>
-      <article class="monitor-card kpi-cluster pulse-card"><div class="monitor-icon">↗</div><div class="cluster-main"><small>SAÚDE DA OPERAÇÃO</small><strong id="paceKpi">Estável</strong><span id="paceLabel">Ritmo da hora atual</span></div><div class="cluster-side"><small>CONCENTRAÇÃO TOP 3</small><b id="top3Kpi">0%</b><span>do GMV</span></div></article>
-    </section>
+      <section class="monitor-grid executive-kpis" aria-label="Indicadores operacionais">
+        <article class="monitor-card kpi-cluster">
+          <div class="monitor-icon">▣</div>
+          <div class="cluster-main"><small>FLUXO DE PEDIDOS</small><strong id="ordersKpi">0</strong><span>Pedidos
+              confirmados no dia</span></div>
+          <div class="cluster-side"><small>ÚLTIMA HORA</small><b id="hourOrdersKpi">0</b><span>pedidos</span></div>
+        </article>
+        <article class="monitor-card kpi-cluster">
+          <div class="monitor-icon">R$</div>
+          <div class="cluster-main"><small>EFICIÊNCIA COMERCIAL</small><strong id="ticketKpi">R$ 0</strong><span>Ticket
+              médio consolidado</span></div>
+          <div class="cluster-side"><small>CANAIS ATIVOS</small><b id="activeKpi">0</b><span id="activeLabel">com
+              venda</span></div>
+        </article>
+        <article class="monitor-card kpi-cluster pulse-card">
+          <div class="monitor-icon">↗</div>
+          <div class="cluster-main"><small>SAÚDE DA OPERAÇÃO</small><strong id="paceKpi">Estável</strong><span
+              id="paceLabel">Ritmo da hora atual</span></div>
+          <div class="cluster-side"><small>CONCENTRAÇÃO TOP 3</small><b id="top3Kpi">0%</b><span>do GMV</span></div>
+        </article>
+      </section>
 
-    <section class="management-grid" aria-label="Realizado por operação">
-      <article class="management-card consolidated"><div><small>VISÃO GERENCIAL</small><h3>CONSOLIDADO</h3><span class="scope-note">Todas as contas e modalidades</span></div><div><small>GMV REALIZADO</small><strong id="consolidatedGmv">R$ 0</strong></div><div><small>PEDIDOS</small><b id="consolidatedOrders">0</b></div><div><small>TICKET</small><span id="consolidatedTicket">R$ 0</span></div><div class="stream-health"><i></i><span>STREAMING ATIVO</span></div></article>
-      <article class="management-card official"><div><small>OPERAÇÃO</small><h3>OFICIAL TOTAL</h3><span class="scope-note">Principal + contas Full</span></div><div><small>GMV REALIZADO</small><strong id="officialGmv">R$ 0</strong></div><div class="operation-split"><span><small>PRINCIPAL</small><b id="officialCoreGmv">R$ 0</b></span><span><small>FULL</small><b id="fullOfficialGmv">R$ 0</b></span></div><div><small>PEDIDOS</small><b id="officialOrders">0</b><span class="hidden-ticket" id="officialTicket">R$ 0</span></div></article>
-      <article class="management-card prioriza"><div><small>OPERAÇÃO</small><h3>PRIORIZA</h3><span class="scope-note">Conta Prioriza</span></div><div><small>GMV REALIZADO</small><strong id="priorizaGmv">R$ 0</strong></div><div><small>PEDIDOS</small><b id="priorizaOrders">0</b></div><div><small>TICKET</small><span id="priorizaTicket">R$ 0</span></div></article>
-    </section>
-    <div id="smartAlert" class="smart-alert" hidden></div>
-    <div id="dataQualityAlert" class="data-quality-alert" hidden></div>
+      <section class="management-grid" aria-label="Realizado por operação">
+        <article class="management-card consolidated">
+          <div><small>VISÃO GERENCIAL</small>
+            <h3>CONSOLIDADO</h3><span class="scope-note">Todas as contas e modalidades</span>
+          </div>
+          <div><small>GMV REALIZADO</small><strong id="consolidatedGmv">R$ 0</strong></div>
+          <div><small>PEDIDOS</small><b id="consolidatedOrders">0</b></div>
+          <div><small>TICKET</small><span id="consolidatedTicket">R$ 0</span></div>
+          <div class="stream-health"><i></i><span>STREAMING ATIVO</span></div>
+        </article>
+        <article class="management-card official">
+          <div><small>OPERAÇÃO</small>
+            <h3>OFICIAL TOTAL</h3><span class="scope-note">Principal + contas Full</span>
+          </div>
+          <div><small>GMV REALIZADO</small><strong id="officialGmv">R$ 0</strong></div>
+          <div class="operation-split"><span><small>PRINCIPAL</small><b id="officialCoreGmv">R$
+                0</b></span><span><small>FULL</small><b id="fullOfficialGmv">R$ 0</b></span></div>
+          <div><small>PEDIDOS</small><b id="officialOrders">0</b><span class="hidden-ticket" id="officialTicket">R$
+              0</span></div>
+        </article>
+        <article class="management-card prioriza">
+          <div><small>OPERAÇÃO</small>
+            <h3>PRIORIZA</h3><span class="scope-note">Conta Prioriza</span>
+          </div>
+          <div><small>GMV REALIZADO</small><strong id="priorizaGmv">R$ 0</strong></div>
+          <div><small>PEDIDOS</small><b id="priorizaOrders">0</b></div>
+          <div><small>TICKET</small><span id="priorizaTicket">R$ 0</span></div>
+        </article>
+      </section>
+      <div id="smartAlert" class="smart-alert" hidden></div>
+      <div id="dataQualityAlert" class="data-quality-alert" hidden></div>
 
-    <section class="content-grid">
-      <article class="panel ranking-panel">
-        <div class="panel-head"><div><span class="kicker">DISPUTA EM TEMPO REAL</span><h2>RANKING DE CANAIS</h2></div><div class="rank-meta"><span id="rankingPage">TOP CANAIS</span><div class="legend"><i></i> GMV acumulado</div></div></div>
-        <div id="ranking" class="ranking"></div><nav class="pagination" aria-label="Páginas rank"><button id="rankPrev" aria-label="Página anterior">‹</button><span id="rankPageLabel" aria-live="polite"></span><button id="rankNext" aria-label="Próxima página">›</button></nav>
-      </article>
-      <article class="panel hourly-panel">
-        <div class="panel-head"><div><span class="kicker">RITMO DE VENDAS</span><h2 id="chartTitle">GMV INCREMENTAL POR HORA</h2></div><select id="channelFilter" aria-label="Filtrar canal"><option value="all">Todos os canais</option></select></div>
-        <div class="chart-wrap"><div class="axis" id="axis"></div><div class="bars" id="hourlyChart"></div></div>
-        <div class="chart-summary"><span id="chartLegend"><i class="orange"></i> Cada barra contém somente as vendas da respectiva hora</span><strong id="peakLabel">Pico horário: —</strong></div>
-      </article>
-    </section>
-    <section class="sales-ticker"><strong>PLACAR AO VIVO</strong><div class="ticker-window"><div id="tickerTrack" class="ticker-track">Carregando canais...</div></div></section>
-    <section class="insight-strip"><div><span class="live-dot"></span><strong>BLACK FRIDAY CONTROL ROOM</strong></div><p id="insightText">O monitor acompanha a distribuição de vendas entre os canais.</p><div class="clock" id="liveClock">--:--:--</div></section>
+      <section class="content-grid">
+        <article class="panel ranking-panel">
+          <div class="panel-head">
+            <div><span class="kicker">DISPUTA EM TEMPO REAL</span>
+              <h2>RANKING DE CANAIS</h2>
+            </div>
+            <div class="rank-meta"><span id="rankingPage">TOP CANAIS</span>
+              <div class="legend"><i></i> GMV acumulado</div>
+            </div>
+          </div>
+          <div id="ranking" class="ranking"></div>
+          <nav class="pagination" aria-label="Páginas rank"><button id="rankPrev"
+              aria-label="Página anterior">‹</button><span id="rankPageLabel" aria-live="polite"></span><button
+              id="rankNext" aria-label="Próxima página">›</button></nav>
+        </article>
+        <article class="panel hourly-panel">
+          <div class="panel-head">
+            <div><span class="kicker">RITMO DE VENDAS</span>
+              <h2 id="chartTitle">GMV INCREMENTAL POR HORA</h2>
+            </div><select id="channelFilter" aria-label="Filtrar canal">
+              <option value="all">Todos os canais</option>
+            </select>
+          </div>
+          <div class="chart-wrap">
+            <div class="axis" id="axis"></div>
+            <div class="bars" id="hourlyChart"></div>
+          </div>
+          <div class="chart-summary"><span id="chartLegend"><i class="orange"></i> Cada barra contém somente as vendas
+              da respectiva hora</span><strong id="peakLabel">Pico horário: —</strong></div>
+        </article>
+      </section>
+      <section class="sales-ticker"><strong>PLACAR AO VIVO</strong>
+        <div class="ticker-window">
+          <div id="tickerTrack" class="ticker-track">Carregando canais...</div>
+        </div>
+      </section>
+      <section class="insight-strip">
+        <div><span class="live-dot"></span><strong>BLACK FRIDAY CONTROL ROOM</strong></div>
+        <p id="insightText">O monitor acompanha a distribuição de vendas entre os canais.</p>
+        <div class="clock" id="liveClock">--:--:--</div>
+      </section>
     </div>
     <section id="analyticsView" class="report-view analytics-view">
-      <div class="analytics-head"><div><span class="kicker">RAIO X OPERACIONAL</span><h2>TABELA ANALÍTICA DE PEDIDOS</h2><p>Conferência da origem, empresa, situação e valor de cada pedido capturado hoje.</p></div><div class="analytics-kpis"><span><small>PEDIDOS</small><b id="analyticOrders">0</b></span><span><small>GMV</small><b id="analyticGmv">R$ 0</b></span><span><small>DETALHES COMPLETOS</small><b id="analyticComplete">0%</b></span></div></div>
-      <div class="analytics-controls"><input id="analyticSearch" type="search" placeholder="Buscar pedido, canal, marcador ou e-commerce"><select id="analyticCompany"><option value="all">Todas as empresas</option></select><select id="analyticChannel"><option value="all">Todos os canais</option></select></div>
-      <div class="analytics-table-wrap"><table class="analytics-table"><thead><tr><th>Pedido</th><th>Conta</th><th>Canal padrão</th><th>Modalidade</th><th>E-commerce Tiny</th><th>Situação</th><th>Detalhe</th><th>Valor</th></tr></thead><tbody id="analyticsRows"></tbody></table></div><nav class="pagination" aria-label="Páginas analytic"><button id="analyticPrev" aria-label="Página anterior">‹</button><span id="analyticPageLabel" aria-live="polite"></span><button id="analyticNext" aria-label="Próxima página">›</button></nav>
+      <div class="analytics-head">
+        <div><span class="kicker">RAIO X OPERACIONAL</span>
+          <h2>TABELA ANALÍTICA DE PEDIDOS</h2>
+          <p>Conferência da origem, empresa, situação e valor de cada pedido capturado hoje.</p>
+        </div>
+        <div class="analytics-kpis"><span><small>PEDIDOS</small><b
+              id="analyticOrders">0</b></span><span><small>GMV</small><b id="analyticGmv">R$
+              0</b></span><span><small>DETALHES COMPLETOS</small><b id="analyticComplete">0%</b></span></div>
+      </div>
+      <div class="analytics-controls"><input id="analyticSearch" type="search"
+          placeholder="Buscar pedido, canal, marcador ou e-commerce"><select id="analyticCompany">
+          <option value="all">Todas as empresas</option>
+        </select><select id="analyticChannel">
+          <option value="all">Todos os canais</option>
+        </select></div>
+      <div class="analytics-table-wrap">
+        <table class="analytics-table">
+          <thead>
+            <tr>
+              <th>Pedido</th>
+              <th>Conta</th>
+              <th>Canal padrão</th>
+              <th>Modalidade</th>
+              <th>E-commerce Tiny</th>
+              <th>Situação</th>
+              <th>Detalhe</th>
+              <th>Valor</th>
+            </tr>
+          </thead>
+          <tbody id="analyticsRows"></tbody>
+        </table>
+      </div>
+      <nav class="pagination" aria-label="Páginas analytic"><button id="analyticPrev"
+          aria-label="Página anterior">‹</button><span id="analyticPageLabel" aria-live="polite"></span><button
+          id="analyticNext" aria-label="Próxima página">›</button></nav>
     </section>
-    <footer><span>BLACK FRIDAY OFICIAL 2026</span><p>Fonte oficial • Tiny API Oficial + Prioriza • EVENTOS EM TEMPO REAL • CONSOLIDAÇÃO HORÁRIA</p><div>REMADA BLACK <b>● AO VIVO</b></div></footer>
+    <footer><span>BLACK FRIDAY OFICIAL 2026</span>
+      <p>Fonte oficial • Tiny API Oficial + Prioriza • EVENTOS EM TEMPO REAL • CONSOLIDAÇÃO HORÁRIA</p>
+      <div>REMADA BLACK <b>● AO VIVO</b></div>
+    </footer>
   </main>
   <div id="toast" role="status"></div>
-  <dialog id="hourDetails" aria-labelledby="hourDetailsTitle"><div class="hour-details-head"><h2 id="hourDetailsTitle"></h2><button id="hourDetailsClose" aria-label="Fechar valores por hora">Fechar</button></div><div id="hourDetailsValues"></div></dialog>
+  <dialog id="hourDetails" aria-labelledby="hourDetailsTitle">
+    <div class="hour-details-head">
+      <h2 id="hourDetailsTitle"></h2><button id="hourDetailsClose" aria-label="Fechar valores por hora">Fechar</button>
+    </div>
+    <div id="hourDetailsValues"></div>
+  </dialog>
   <script src="financial-report.js"></script>
   <script src="dashboard-data.js"></script>
   <script src="goal-reveal.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>
