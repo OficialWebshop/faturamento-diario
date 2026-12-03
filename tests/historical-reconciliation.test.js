@@ -71,7 +71,7 @@ test('historical refresh queries Tiny, refreshes cached details and persists onl
     env: { ...process.env, PORT: '0', DISABLE_AUTO_UPDATE: '1', READ_ONLY_PREVIEW: '0',
       SNAPSHOTS_FILE: snapshots, SQLITE_FILE: database, DETAIL_CACHE_FILE: cache, DAILY_STATE_FILE: dailyState,
       TINY_PESQUISA_ENDPOINT: endpoint + '/search', TINY_OBTER_ENDPOINT: endpoint + '/detail',
-      TINY_OFICIAL_TOKEN: 'of', TINY_PRIORIZA_TOKEN: 'pr', TINY_OFICIALSP_TOKEN: 'sp', TINY_OFICIALSP2_TOKEN: 'sp2',
+      TINY_OFICIAL_TOKEN: 'of', TINY_PRIORIZA_TOKEN: 'pr', TINY_OFICIALSP_TOKEN: 'sp', TINY_OFICIALSP2_TOKEN: 'sp2', TINY_CD_COLOMBO_TOKEN: 'colombo',
       TINY_DETAIL_DELAY_MS: '0' }
   });
   t.after(async () => { if (child.exitCode === null) { child.kill(); await once(child, 'exit'); } });
@@ -100,7 +100,7 @@ test('historical refresh queries Tiny, refreshes cached details and persists onl
   assert.equal(result.body.snapshotHistory.length, 2);
   assert.equal(result.body.snapshotHistory[0].gmv, 50);
   assert.equal(result.body.snapshotHistory[1].gmv, 290);
-  assert.equal(requests.length, 5, 'all accounts and fulfillment marker searches');
+  assert.equal(requests.length, 6, 'all accounts and fulfillment marker searches');
   assert.ok(requests.every(row => row.dataInicial === '24/11/2026' && row.dataFinal === '24/11/2026' && !row.dataAtualizacao));
   assert.ok(details.includes('1'), 'fetches detail even when already cached');
   assert.ok(!details.includes('wrong-date'));

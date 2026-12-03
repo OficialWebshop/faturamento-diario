@@ -418,6 +418,7 @@ test('HTTP server locks values from 700k on 2026-11-27 and resumes normal update
       TINY_PRIORIZA_TOKEN: 'tok_pr',
       TINY_OFICIALSP_TOKEN: 'tok_sp1',
       TINY_OFICIALSP2_TOKEN: 'tok_sp2',
+      TINY_CD_COLOMBO_TOKEN: 'tok_colombo',
       TINY_DETAIL_DELAY_MS: '0'
     }
   });

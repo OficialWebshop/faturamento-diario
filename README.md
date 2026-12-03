@@ -1,12 +1,12 @@
 # Black Friday Oficial 2026 — Hora a Hora
 
-Dashboard conectado diretamente às APIs de pedidos do Tiny das operações **Oficial**, **Prioriza**, **OFICIALSP** e **OFICIALSP2**.
+Dashboard conectado diretamente às APIs de pedidos do Tiny das operações **Oficial**, **Prioriza**, **OFICIALSP**, **OFICIALSP2** e **OficialColombo**.
 
 ## Como iniciar
 
 Clique duas vezes em `iniciar-dashboard.cmd` ou execute `npm start`.
 
-O servidor realiza a carga inicial do dia (*bootstrap*) nos quatro ambientes e, em seguida, opera em **tempo real a cada 3 minutos** (`dataAtualizacao` no formato `dd/mm/yyyy hh:mm:ss` em `America/Sao_Paulo`), consultando e atualizando **somente os pedidos criados ou alterados** desde o último sync bem-sucedido de cada conta (com sobreposição de segurança de `30s` e reconciliação completa automática a cada `60 min`). O motor descarta pedidos de dias anteriores, exclui pedidos cancelados, excluídos e em aberto da soma de GMV, aplica as regras de filtragem e classificação de canal/Fulfillment ([`site/dist/order-classifier.js`](site/dist/order-classifier.js)) e mantém o gráfico consolidado na evolução de janelas de **30 minutos** (`:00` e `:30`).
+O servidor realiza a carga inicial do dia (*bootstrap*) nos cinco ambientes e, em seguida, opera em **tempo real a cada 3 minutos** (`dataAtualizacao` no formato `dd/mm/yyyy hh:mm:ss` em `America/Sao_Paulo`), consultando e atualizando **somente os pedidos criados ou alterados** desde o último sync bem-sucedido de cada conta (com sobreposição de segurança de `30s` e reconciliação completa automática a cada `60 min`). O motor descarta pedidos de dias anteriores, exclui pedidos cancelados, excluídos e em aberto da soma de GMV, aplica as regras de filtragem e classificação de canal/Fulfillment ([`site/dist/order-classifier.js`](site/dist/order-classifier.js)) e mantém o gráfico consolidado na evolução de janelas de **30 minutos** (`:00` e `:30`).
 
 Os tokens ficam em `.env.local` ou `.env`, ambos ignorados pelo Git. O histórico de 30 minutos fica em `data/hourly-snapshots.json`, o estado vivo consolidado do dia e watermarks em `data/daily-orders-state.json`, e o cache de detalhes em `data/tiny-order-cache.json` (todos ignorados pelo Git).
 
@@ -20,7 +20,8 @@ Centralizadas em [`site/dist/order-classifier.js`](site/dist/order-classifier.js
 - **OFICIALSP2 (`TINY_OFICIALSP2_TOKEN`):** captura apenas pedidos com o marcador `Fulfillment` (somado ao canal `Meli`). Demais pedidos são descartados.
 - **Oficial (`TINY_OFICIAL_TOKEN`):** captura todos os pedidos do dia; pedidos com `"nomeEcommerce": "Amazon FBA Classic"` são somados ao canal `Amazon` e marcados como `Fulfillment`.
 - **Prioriza (`TINY_PRIORIZA_TOKEN`):** captura todos os pedidos do dia conforme regras de canal padrão.
-- **Tabela Analítica:** exibe a coluna **Modalidade** (`Fulfillment` + origem do marcador/`Amazon FBA Classic` vs `Padrão`) e permite filtrar por empresa (`Oficial`, `Prioriza`, `OFICIALSP`, `OFICIALSP2`), por modalidade (`Todas`, `Somente Fulfillment`, `Somente Padrão`) ou buscar pelo termo `fulfillment`.
+- **OficialColombo (`TINY_CD_COLOMBO_TOKEN`):** captura todos os pedidos do dia seguindo a mesma regra de classificação de `Oficial` e `Prioriza` (incluindo `Vendas Diretas`, `Martins`, marketplaces padrão e `Amazon FBA Classic` como `Fulfillment`); nos totalizadores gerenciais soma em **Consolidado** e **Oficial Total (Principal)**, aparecendo como empresa própria na Tabela Analítica.
+- **Tabela Analítica:** exibe a coluna **Modalidade** (`Fulfillment` + origem do marcador/`Amazon FBA Classic` vs `Padrão`) e permite filtrar por empresa (`Oficial`, `Prioriza`, `OFICIALSP`, `OFICIALSP2`, `OficialColombo`), por modalidade (`Todas`, `Somente Fulfillment`, `Somente Padrão`) ou buscar pelo termo `fulfillment`.
 
 ## Fila Incremental (3 Min), Retry Exponencial e Pausa
 
@@ -64,7 +65,7 @@ Com Node.js 20+ instalado:
 npm test
 ```
 
-Executa [`tests/daily-targets.test.js`](tests/daily-targets.test.js), [`tests/fulfillment-queue.test.js`](tests/fulfillment-queue.test.js) e [`tests/incremental-sync.test.js`](tests/incremental-sync.test.js) via `node --test` (cobertura da tabela de metas de novembro/2026, regras de Fulfillment para `OFICIALSP`, `OFICIALSP2` e `Amazon FBA Classic`, fila incremental de 3 min com `dataAtualizacao`, descarte de pedidos de dias anteriores, reconciliação completa, retry exponencial e pausa/retomada).
+Executa a suíte de testes automatizados em `tests/` via `node --test` (incluindo [`tests/daily-targets.test.js`](tests/daily-targets.test.js), [`tests/fulfillment-queue.test.js`](tests/fulfillment-queue.test.js), [`tests/incremental-sync.test.js`](tests/incremental-sync.test.js) e [`tests/oficial-colombo.test.js`](tests/oficial-colombo.test.js) — cobrindo metas, regras de Fulfillment, fila incremental de 3 min com `dataAtualizacao`, integração da conta `OficialColombo` via `TINY_CD_COLOMBO_TOKEN`, retry exponencial e pausa/retomada).
 
 ## Implantação na VPS (Domínio: `bi-vendas.oficialwebshop.com.br`)
 
@@ -72,7 +73,7 @@ Para implantar na VPS sob o domínio `bi-vendas.oficialwebshop.com.br`:
 
 1. **Apontamento de DNS:** Crie uma entrada de DNS do tipo **A** para o subdomínio `bi-vendas.oficialwebshop.com.br` apontando para o IP público da VPS.
 2. **Clonar ou Enviar o Projeto:** Clone o repositório em `/var/www/faturamento-diario`.
-3. **Variáveis de Ambiente:** Copie `.env.example` para `.env.local` (ou `.env`) e preencha com os tokens do Tiny (`TINY_OFICIAL_TOKEN`, `TINY_PRIORIZA_TOKEN`, `TINY_OFICIALSP_TOKEN` e `TINY_OFICIALSP2_TOKEN`).
+3. **Variáveis de Ambiente:** Copie `.env.example` para `.env.local` (ou `.env`) e preencha com os tokens do Tiny (`TINY_OFICIAL_TOKEN`, `TINY_PRIORIZA_TOKEN`, `TINY_OFICIALSP_TOKEN`, `TINY_OFICIALSP2_TOKEN` e `TINY_CD_COLOMBO_TOKEN`).
 4. **Instalação e PM2:**
    ```bash
    npm ci --omit=dev

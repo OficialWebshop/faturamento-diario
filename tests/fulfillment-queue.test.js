@@ -10,18 +10,20 @@ const { spawn } = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..');
 const classifier = require(path.join(ROOT, 'site', 'dist', 'order-classifier.js'));
 
-test('TC-201: buildAccounts e classificação Fulfillment para OFICIALSP, OFICIALSP2, Oficial e Prioriza', () => {
+test('TC-201: buildAccounts e classificação Fulfillment para OFICIALSP, OFICIALSP2, Oficial, Prioriza e OficialColombo', () => {
   const accounts = classifier.buildAccounts({
     TINY_OFICIAL_TOKEN: 'tok_of',
     TINY_PRIORIZA_TOKEN: 'tok_pr',
     TINY_OFICIALSP_TOKEN: 'tok_sp1',
-    TINY_OFICIALSP2_TOKEN: 'tok_sp2'
+    TINY_OFICIALSP2_TOKEN: 'tok_sp2',
+    TINY_CD_COLOMBO_TOKEN: 'tok_colombo'
   });
 
-  assert.equal(accounts.length, 4);
-  assert.deepEqual(accounts.map(a => a.empresa), ['Oficial', 'Prioriza', 'OFICIALSP', 'OFICIALSP2']);
+  assert.equal(accounts.length, 5);
+  assert.deepEqual(accounts.map(a => a.empresa), ['Oficial', 'Prioriza', 'OFICIALSP', 'OFICIALSP2', 'OficialColombo']);
   assert.deepEqual(accounts[2].requiredMarkers, ['Magalu Fulfillment', 'Shopee Fulfillment']);
   assert.deepEqual(accounts[3].requiredMarkers, ['Fulfillment']);
+  assert.deepEqual(accounts[4].requiredMarkers, []);
 
   // BR-001: OFICIALSP + Magalu Fulfillment -> MagaLu + Fulfillment
   const spMagalu = {
@@ -420,6 +422,7 @@ test('TC-204: integração HTTP de server.js com filtro de marcadores, retry exp
       TINY_PRIORIZA_TOKEN: 'tok_pr',
       TINY_OFICIALSP_TOKEN: 'tok_sp1',
       TINY_OFICIALSP2_TOKEN: 'tok_sp2',
+      TINY_CD_COLOMBO_TOKEN: 'tok_colombo',
       TINY_DETAIL_DELAY_MS: '5',
       TINY_RETRY_BASE_MS: '60',
       TINY_RETRY_MAX_MS: '500',

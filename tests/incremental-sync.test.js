@@ -224,6 +224,7 @@ test('TC-303/304/305: integração HTTP de bootstrap, sync incremental via dataA
       TINY_PRIORIZA_TOKEN: 'tok_pr',
       TINY_OFICIALSP_TOKEN: 'tok_sp1',
       TINY_OFICIALSP2_TOKEN: 'tok_sp2',
+      TINY_CD_COLOMBO_TOKEN: 'tok_colombo',
       TINY_DETAIL_DELAY_MS: '5',
       TINY_FULL_RECONCILE_INTERVAL_MS: '3600000'
     },
@@ -262,7 +263,7 @@ test('TC-303/304/305: integração HTTP de bootstrap, sync incremental via dataA
     assert.equal(detailLog.length, detailCountBeforeEmpty, 'Zero chamadas a pedido.obter.php quando não há alterações');
     assert.equal(emptyIncBody.metrics.totalGmv, 650, 'Mantém estado consolidado do dia quando janela incremental vem vazia');
     const emptySearches = searchLog.filter(x => x.phase === 'incremental_empty');
-    assert.ok(emptySearches.length >= 4);
+    assert.ok(emptySearches.length >= 5);
     assert.ok(emptySearches.every(x => !x.dataInicial && !x.dataFinal && /^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}:\d{2}$/.test(x.dataAtualizacao)));
 
     // 3. Terceira chamada -> Incremental com delta (alteração de valor, cancelamento, novo pedido e pedido de dia anterior)
@@ -292,7 +293,7 @@ test('TC-303/304/305: integração HTTP de bootstrap, sync incremental via dataA
     assert.equal(fullRes.status, 200);
     const fullBody = await fullRes.json();
     const fullSearches = searchLog.filter(x => x.phase === 'full_reconcile');
-    assert.ok(fullSearches.length >= 4);
+    assert.ok(fullSearches.length >= 5);
     assert.ok(fullSearches.every(x => x.dataInicial && x.dataFinal && !x.dataAtualizacao));
     assert.equal(fullBody.metrics.totalGmv, 930);
   } finally {

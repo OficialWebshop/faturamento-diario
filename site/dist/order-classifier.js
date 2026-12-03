@@ -29,6 +29,11 @@
       empresa: 'OFICIALSP2',
       envKey: 'TINY_OFICIALSP2_TOKEN',
       requiredMarkers: Object.freeze(['Fulfillment'])
+    }),
+    Object.freeze({
+      empresa: 'OficialColombo',
+      envKey: 'TINY_CD_COLOMBO_TOKEN',
+      requiredMarkers: Object.freeze([])
     })
   ]);
 
@@ -182,7 +187,7 @@
    * Evaluate company-specific Fulfillment rules and inclusion eligibility.
    * - OFICIALSP: only orders with 'Magalu Fulfillment' (-> MagaLu) or 'Shopee Fulfillment' (-> Shopee)
    * - OFICIALSP2: only orders with 'Fulfillment' (-> Meli)
-   * - Oficial: orders with nomeEcommerce === 'Amazon FBA Classic' are flagged as Fulfillment (-> Amazon); all other orders are included as non-Fulfillment
+   * - Oficial / OficialColombo: orders with nomeEcommerce === 'Amazon FBA Classic' are flagged as Fulfillment (-> Amazon); all other orders are included as non-Fulfillment
    * - Prioriza / others: all orders included as non-Fulfillment
    */
   function classifyFulfillment(order, empresa) {
@@ -230,7 +235,7 @@
       };
     }
 
-    if (companyKey === 'OFICIAL') {
+    if (companyKey === 'OFICIAL' || companyKey === 'OFICIALCOLOMBO') {
       if (normalizeText(ecommerceName(order)) === 'AMAZON FBA CLASSIC') {
         return {
           included: true,

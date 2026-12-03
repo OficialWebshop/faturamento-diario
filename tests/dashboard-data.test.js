@@ -112,7 +112,7 @@ test('actual frontend consumes legacy response and displays executive KPIs and m
   assert.equal(elements.get('#totalGMV').textContent,'R$ 200');
   assert.match(html,/data-scope="Full"/);
   assert.doesNotMatch(html,/scopeCountdown/);
-  for(const name of ['Oficial','Prioriza','OFICIALSP','OFICIALSP2'])assert(elements.get('#analyticCompany').innerHTML.includes(name));
+  for(const name of ['Oficial','Prioriza','OFICIALSP','OFICIALSP2','OficialColombo'])assert(elements.get('#analyticCompany').innerHTML.includes(name));
   vm.runInContext("applyScope('Prioriza')",context);
   assert.equal(elements.get('#totalGMV').textContent,'R$ 50');
   await vm.runInContext('loadBigQuery(false)',context);

@@ -52,6 +52,7 @@ if [ ! -f ".env.local" ]; then
         echo "TINY_PRIORIZA_TOKEN=" >> .env.local
         echo "TINY_OFICIALSP_TOKEN=" >> .env.local
         echo "TINY_OFICIALSP2_TOKEN=" >> .env.local
+        echo "TINY_CD_COLOMBO_TOKEN=" >> .env.local
     fi
 fi
 

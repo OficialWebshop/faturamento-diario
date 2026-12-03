@@ -66,7 +66,7 @@
     const full = row => ['OFICIALSP','OFICIALSP2'].includes(row.empresa) || row.fulfillment === true;
     const groups = [
       ['Consolidado', () => true], ['Oficial', row => row.empresa !== 'Prioriza'],
-      ['Oficial Core', row => row.empresa === 'Oficial' && !full(row)],
+      ['Oficial Core', row => row.empresa !== 'Prioriza' && !full(row)],
       ['Full Oficial', row => row.empresa !== 'Prioriza' && full(row)],
       ['Prioriza', row => row.empresa === 'Prioriza']
     ];

@@ -67,7 +67,7 @@ const INCREMENTAL_INTERVAL_MS = Number(process.env.TINY_INCREMENTAL_INTERVAL_MS 
 const INCREMENTAL_WINDOW_SEC = Number(process.env.TINY_INCREMENTAL_WINDOW_SEC || 180);
 const INCREMENTAL_OVERLAP_SEC = Number(process.env.TINY_INCREMENTAL_OVERLAP_SEC ?? 30);
 const FULL_RECONCILE_INTERVAL_MS = Number(process.env.TINY_FULL_RECONCILE_INTERVAL_MS ?? 3600000);
-const SOURCE_LABEL = 'Tiny API Oficial + Prioriza + OFICIALSP + OFICIALSP2';
+const SOURCE_LABEL = 'Tiny API Oficial + Prioriza + OFICIALSP + OFICIALSP2 + OficialColombo';
 
 const accounts = buildAccounts(process.env);
 

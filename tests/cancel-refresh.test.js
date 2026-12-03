@@ -244,6 +244,7 @@ test('POST /api/queue/cancel aborts hung Tiny fetch, cancels retries/historical 
       TINY_PRIORIZA_TOKEN: 'tok_pr',
       TINY_OFICIALSP_TOKEN: 'tok_sp1',
       TINY_OFICIALSP2_TOKEN: 'tok_sp2',
+      TINY_CD_COLOMBO_TOKEN: 'tok_colombo',
       TINY_DETAIL_DELAY_MS: '0',
       TINY_RETRY_BASE_MS: '5000',
       TINY_FULL_RECONCILE_INTERVAL_MS: '3600000'
